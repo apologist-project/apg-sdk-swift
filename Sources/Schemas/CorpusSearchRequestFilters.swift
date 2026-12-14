@@ -4,7 +4,8 @@ public struct CorpusSearchRequestFilters: Codable, Hashable, Sendable {
     public let model: Nullable<String>?
     public let ids: Nullable<[Int]>?
     public let types: Nullable<[String]>?
-    public let languages: Nullable<[String]>?
+    /// Language codes or language ids. A numeric string is a code.
+    public let languages: Nullable<[CorpusSearchRequestFiltersLanguagesItem]>?
     public let collectionIds: Nullable<[Int]>?
     public let contributorIds: Nullable<[Int]>?
     public let categoryIds: Nullable<[Int]>?
@@ -16,7 +17,7 @@ public struct CorpusSearchRequestFilters: Codable, Hashable, Sendable {
         model: Nullable<String>? = nil,
         ids: Nullable<[Int]>? = nil,
         types: Nullable<[String]>? = nil,
-        languages: Nullable<[String]>? = nil,
+        languages: Nullable<[CorpusSearchRequestFiltersLanguagesItem]>? = nil,
         collectionIds: Nullable<[Int]>? = nil,
         contributorIds: Nullable<[Int]>? = nil,
         categoryIds: Nullable<[Int]>? = nil,
@@ -39,7 +40,7 @@ public struct CorpusSearchRequestFilters: Codable, Hashable, Sendable {
         self.model = try container.decodeNullableIfPresent(String.self, forKey: .model)
         self.ids = try container.decodeNullableIfPresent([Int].self, forKey: .ids)
         self.types = try container.decodeNullableIfPresent([String].self, forKey: .types)
-        self.languages = try container.decodeNullableIfPresent([String].self, forKey: .languages)
+        self.languages = try container.decodeNullableIfPresent([CorpusSearchRequestFiltersLanguagesItem].self, forKey: .languages)
         self.collectionIds = try container.decodeNullableIfPresent([Int].self, forKey: .collectionIds)
         self.contributorIds = try container.decodeNullableIfPresent([Int].self, forKey: .contributorIds)
         self.categoryIds = try container.decodeNullableIfPresent([Int].self, forKey: .categoryIds)

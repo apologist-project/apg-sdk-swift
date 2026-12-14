@@ -1,14 +1,14 @@
 {
-  "cliVersion": "5.72.1",
+  "cliVersion": "5.249.0",
   "generatorName": "fernapi/fern-swift-sdk",
   "generatorVersion": "0.36.0",
   "generatorConfig": {
     "clientClassName": "ApologistAgentClient",
     "moduleName": "Apologist"
   },
-  "originGitCommit": "aa8fb4b4d05d7116588d03dfe64ebe361e8ba59b",
+  "originGitCommit": "dfc5a0f80e1dfd423fe9129d1a0ea0a4a6278b74",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github",
-  "sdkVersion": "0.0.20"
+  "sdkVersion": "0.0.23"
 }
