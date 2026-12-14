@@ -98,6 +98,71 @@ public final class ChannelsClient: Sendable {
         )
     }
 
+    /// Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Apologist
+    ///
+    /// private func main() async throws {
+    ///     let client = ApologistAgentClient(apiKey: "<value>")
+    ///
+    ///     _ = try await client.channels.getManychatChannelStatus(id: "id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: The channel id
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func getManychatChannelStatus(id: String, requestOptions: RequestOptions? = nil) async throws -> GetManychatChannelStatusResponse {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/channels/\(id)/manychat",
+            requestOptions: requestOptions,
+            responseType: GetManychatChannelStatusResponse.self
+        )
+    }
+
+    /// Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Apologist
+    ///
+    /// private func main() async throws {
+    ///     let client = ApologistAgentClient(apiKey: "<value>")
+    ///
+    ///     _ = try await client.channels.receiveManychatWebhook(
+    ///         channelId: "91",
+    ///         manychatWebhookSecret: "manychat-webhook-secret",
+    ///         request: .init(
+    ///             subscriberId: ManychatWebhookPayloadSubscriberId.int(
+    ///                 123456789
+    ///             ),
+    ///             lastInputText: "Hello from Manychat"
+    ///         )
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter channelId: The channel id
+    /// - Parameter manychatWebhookSecret: Shared secret from the channel's Webhook Secret field. Required whenever that field is set, including when the URL already has an api_key.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func receiveManychatWebhook(channelId: String, manychatWebhookSecret: String? = nil, request: Requests.ManychatWebhookPayload, requestOptions: RequestOptions? = nil) async throws -> Void {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/channels/\(channelId)/manychat",
+            headers: [
+                "X-Manychat-Webhook-Secret": manychatWebhookSecret
+            ],
+            body: request,
+            requestOptions: requestOptions
+        )
+    }
+
     /// Returns the status of the Discord channel. Used as a lightweight health/verification endpoint.
     ///
     /// ```swift

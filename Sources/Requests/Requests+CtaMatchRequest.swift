@@ -5,8 +5,8 @@ extension Requests {
         public let conversation: Nullable<String>?
         public let client: Nullable<String>?
         public let device: Nullable<String>?
-        /// ISO language code, or `auto` to detect from the prompt.
-        public let language: Nullable<String>?
+        /// Language code, `auto` to detect from the prompt, or a language id. A numeric string is a code.
+        public let language: Nullable<CtaMatchRequestLanguage>?
         public let limit: Nullable<Int>?
         /// Chat messages in OpenAI format.
         public let messages: Nullable<[ChatMessage]>?
@@ -21,7 +21,7 @@ extension Requests {
             conversation: Nullable<String>? = nil,
             client: Nullable<String>? = nil,
             device: Nullable<String>? = nil,
-            language: Nullable<String>? = nil,
+            language: Nullable<CtaMatchRequestLanguage>? = nil,
             limit: Nullable<Int>? = nil,
             messages: Nullable<[ChatMessage]>? = nil,
             session: Nullable<String>? = nil,
@@ -46,7 +46,7 @@ extension Requests {
             self.conversation = try container.decodeNullableIfPresent(String.self, forKey: .conversation)
             self.client = try container.decodeNullableIfPresent(String.self, forKey: .client)
             self.device = try container.decodeNullableIfPresent(String.self, forKey: .device)
-            self.language = try container.decodeNullableIfPresent(String.self, forKey: .language)
+            self.language = try container.decodeNullableIfPresent(CtaMatchRequestLanguage.self, forKey: .language)
             self.limit = try container.decodeNullableIfPresent(Int.self, forKey: .limit)
             self.messages = try container.decodeNullableIfPresent([ChatMessage].self, forKey: .messages)
             self.session = try container.decodeNullableIfPresent(String.self, forKey: .session)

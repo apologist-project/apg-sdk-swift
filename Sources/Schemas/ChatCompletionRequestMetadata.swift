@@ -3,8 +3,8 @@ import Foundation
 public struct ChatCompletionRequestMetadata: Codable, Hashable, Sendable {
     public let anonymous: Nullable<Bool>?
     public let conversation: Nullable<String>?
-    /// ISO language code for this turn, or `auto` to detect from the prompt.
-    public let language: Nullable<String>?
+    /// A 2-letter code, a 3-letter code, a locale, `auto`, or a language id. A numeric string is a code. The response language is the 3-letter code.
+    public let language: Nullable<ChatCompletionRequestMetadataLanguage>?
     public let maxMemories: Nullable<Int>?
     public let parentUrl: Nullable<String>?
     public let parentHost: Nullable<String>?
@@ -13,6 +13,8 @@ public struct ChatCompletionRequestMetadata: Codable, Hashable, Sendable {
     /// Acquisition / campaign referral code stored on the user first-write-wins. Empty values are ignored; an existing user referral_code is never overwritten. The Agent UI maps ?ref=, then ?referral_code=, then ?utm_campaign= into this field.
     public let referralCode: Nullable<String>?
     public let sharedPrompt: Nullable<Int>?
+    /// Optional visitor-selected responder. Null and omitted values leave routing unchanged. Any other value is used only when that responder has an active, user-selectable routing rule on this agent. Otherwise the request is rejected with "The supplied metadata.responder_id is invalid."
+    public let responderId: Nullable<Int>?
     public let translation: Nullable<String>?
     /// String key/value pairs substituted into `{key}` placeholders in the assembled system prompt. Never persisted; omitted from response metadata. Reserved system keys (language, bible, translation, passages, date/geo tokens) cannot be overridden.
     public let variables: Nullable<[String: Nullable<String>]>?
@@ -22,7 +24,7 @@ public struct ChatCompletionRequestMetadata: Codable, Hashable, Sendable {
     public init(
         anonymous: Nullable<Bool>? = nil,
         conversation: Nullable<String>? = nil,
-        language: Nullable<String>? = nil,
+        language: Nullable<ChatCompletionRequestMetadataLanguage>? = nil,
         maxMemories: Nullable<Int>? = nil,
         parentUrl: Nullable<String>? = nil,
         parentHost: Nullable<String>? = nil,
@@ -30,6 +32,7 @@ public struct ChatCompletionRequestMetadata: Codable, Hashable, Sendable {
         device: Nullable<String>? = nil,
         referralCode: Nullable<String>? = nil,
         sharedPrompt: Nullable<Int>? = nil,
+        responderId: Nullable<Int>? = nil,
         translation: Nullable<String>? = nil,
         variables: Nullable<[String: Nullable<String>]>? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -44,6 +47,7 @@ public struct ChatCompletionRequestMetadata: Codable, Hashable, Sendable {
         self.device = device
         self.referralCode = referralCode
         self.sharedPrompt = sharedPrompt
+        self.responderId = responderId
         self.translation = translation
         self.variables = variables
         self.additionalProperties = additionalProperties
@@ -53,7 +57,7 @@ public struct ChatCompletionRequestMetadata: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.anonymous = try container.decodeNullableIfPresent(Bool.self, forKey: .anonymous)
         self.conversation = try container.decodeNullableIfPresent(String.self, forKey: .conversation)
-        self.language = try container.decodeNullableIfPresent(String.self, forKey: .language)
+        self.language = try container.decodeNullableIfPresent(ChatCompletionRequestMetadataLanguage.self, forKey: .language)
         self.maxMemories = try container.decodeNullableIfPresent(Int.self, forKey: .maxMemories)
         self.parentUrl = try container.decodeNullableIfPresent(String.self, forKey: .parentUrl)
         self.parentHost = try container.decodeNullableIfPresent(String.self, forKey: .parentHost)
@@ -61,6 +65,7 @@ public struct ChatCompletionRequestMetadata: Codable, Hashable, Sendable {
         self.device = try container.decodeNullableIfPresent(String.self, forKey: .device)
         self.referralCode = try container.decodeNullableIfPresent(String.self, forKey: .referralCode)
         self.sharedPrompt = try container.decodeNullableIfPresent(Int.self, forKey: .sharedPrompt)
+        self.responderId = try container.decodeNullableIfPresent(Int.self, forKey: .responderId)
         self.translation = try container.decodeNullableIfPresent(String.self, forKey: .translation)
         self.variables = try container.decodeNullableIfPresent([String: Nullable<String>].self, forKey: .variables)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -79,6 +84,7 @@ public struct ChatCompletionRequestMetadata: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.device, forKey: .device)
         try container.encodeNullableIfPresent(self.referralCode, forKey: .referralCode)
         try container.encodeNullableIfPresent(self.sharedPrompt, forKey: .sharedPrompt)
+        try container.encodeNullableIfPresent(self.responderId, forKey: .responderId)
         try container.encodeNullableIfPresent(self.translation, forKey: .translation)
         try container.encodeNullableIfPresent(self.variables, forKey: .variables)
     }
@@ -95,6 +101,7 @@ public struct ChatCompletionRequestMetadata: Codable, Hashable, Sendable {
         case device
         case referralCode = "referral_code"
         case sharedPrompt = "shared_prompt"
+        case responderId = "responder_id"
         case translation
         case variables
     }

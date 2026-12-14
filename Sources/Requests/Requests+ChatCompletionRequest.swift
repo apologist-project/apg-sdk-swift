@@ -10,6 +10,8 @@ extension Requests {
         /// Output-token cap for this request. An API key may set this above the agent's Max Output Tokens. The value cannot exceed the model's maximum. Requests without an API key keep the agent's Max Output Tokens.
         public let maxCompletionTokens: Nullable<Int>?
         public let maxTokens: Nullable<Int>?
+        /// Retrieval-source cap for this request. Replaces the responder's Max Sources. 0 includes no sources, including sources carried forward from earlier turns. Omit this field to keep the responder setting.
+        public let numSources: Nullable<Int>?
         /// Chat messages in OpenAI format. Required when `prompt` is omitted.
         public let messages: Nullable<[ChatMessage]>?
         public let metadata: Nullable<ChatCompletionRequestMetadata>?
@@ -47,6 +49,7 @@ extension Requests {
             topLogprobs: Nullable<Int>? = nil,
             maxCompletionTokens: Nullable<Int>? = nil,
             maxTokens: Nullable<Int>? = nil,
+            numSources: Nullable<Int>? = nil,
             messages: Nullable<[ChatMessage]>? = nil,
             metadata: Nullable<ChatCompletionRequestMetadata>? = nil,
             modalities: Nullable<[JSONValue]>? = nil,
@@ -79,6 +82,7 @@ extension Requests {
             self.topLogprobs = topLogprobs
             self.maxCompletionTokens = maxCompletionTokens
             self.maxTokens = maxTokens
+            self.numSources = numSources
             self.messages = messages
             self.metadata = metadata
             self.modalities = modalities
@@ -114,6 +118,7 @@ extension Requests {
             self.topLogprobs = try container.decodeNullableIfPresent(Int.self, forKey: .topLogprobs)
             self.maxCompletionTokens = try container.decodeNullableIfPresent(Int.self, forKey: .maxCompletionTokens)
             self.maxTokens = try container.decodeNullableIfPresent(Int.self, forKey: .maxTokens)
+            self.numSources = try container.decodeNullableIfPresent(Int.self, forKey: .numSources)
             self.messages = try container.decodeNullableIfPresent([ChatMessage].self, forKey: .messages)
             self.metadata = try container.decodeNullableIfPresent(ChatCompletionRequestMetadata.self, forKey: .metadata)
             self.modalities = try container.decodeNullableIfPresent([JSONValue].self, forKey: .modalities)
@@ -150,6 +155,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.topLogprobs, forKey: .topLogprobs)
             try container.encodeNullableIfPresent(self.maxCompletionTokens, forKey: .maxCompletionTokens)
             try container.encodeNullableIfPresent(self.maxTokens, forKey: .maxTokens)
+            try container.encodeNullableIfPresent(self.numSources, forKey: .numSources)
             try container.encodeNullableIfPresent(self.messages, forKey: .messages)
             try container.encodeNullableIfPresent(self.metadata, forKey: .metadata)
             try container.encodeNullableIfPresent(self.modalities, forKey: .modalities)
@@ -184,6 +190,7 @@ extension Requests {
             case topLogprobs = "top_logprobs"
             case maxCompletionTokens = "max_completion_tokens"
             case maxTokens = "max_tokens"
+            case numSources = "num_sources"
             case messages
             case metadata
             case modalities

@@ -26,6 +26,7 @@ public final class ChatClient: Sendable {
     /// - Parameter tracestate: Optional W3C tracestate associated with traceparent.
     /// - Parameter baggage: Optional W3C baggage. Prompt text is never copied onto spans.
     /// - Parameter perPage: Results per page (clamped to 100).
+    /// - Parameter language: A 2-letter code, a 3-letter code, or a locale. Matched as the stored tag.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func listChatCompletions(traceparent: String? = nil, tracestate: String? = nil, baggage: String? = nil, page: Int? = nil, perPage: Int? = nil, agentId: String? = nil, channelId: String? = nil, bibleId: String? = nil, cached: String? = nil, client: String? = nil, configId: String? = nil, conversationId: String? = nil, deviceId: String? = nil, flagged: String? = nil, favorited: String? = nil, language: String? = nil, liked: String? = nil, sessionId: String? = nil, userId: String? = nil, minTimestamp: String? = nil, maxTimestamp: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListChatCompletionsResponse {
         return try await httpClient.performRequest(
